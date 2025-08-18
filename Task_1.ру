@@ -1,4 +1,3 @@
-import datetime
 
 class OnlineSalesRegisterCollector:
 
@@ -17,28 +16,20 @@ class OnlineSalesRegisterCollector:
         return self.__number_items
 #task_2    
     def add_item_to_cheque(self, name):  
-        try:
-            if len(name) == 0 or len(name) > 40:
-                raise ValueError('Нельзя добавить товар, если в его названии нет символов или их больше 40')
-            elif name not in self.__item_price:
-                raise NameError('Позиция отсутствует в товарном справочнике')
-            else:
-                self.__name_items.append(name)
-                self.__number_items +=1
-        except ValueError as e:
-            print(e)
-        except NameError as e:
-            print(e)
+        if len(name) == 0 or len(name) > 40:
+            raise ValueError('Нельзя добавить товар, если в его названии нет символов или их больше 40')
+        elif name not in self.__item_price:
+            raise NameError('Позиция отсутствует в товарном справочнике')
+        else:
+            self.__name_items.append(name)
+            self.__number_items +=1
 #task_3
     def delete_item_from_check(self, name):
-        try:
             if name not in self.__name_items:
                 raise NameError('Позиция отсутствует в чеке')
             else:
                 self.__name_items.remove(name)
                 self.__number_items -=1
-        except NameError as e:
-            print(e)
 #task_4
     def check_amount(self):
         total = 0
